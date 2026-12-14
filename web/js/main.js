@@ -1,5 +1,6 @@
 import { daysOfSupplies, findSurvivor } from "./domain.js";
 import { createInitialSurvivors } from "./fixtures.js";
+import { startRegistry } from "./registry.js";
 /* =========================================================
    SURVIVAL NEXUS – MAIN SCRIPT (Step 2: homepage)
    ========================================================= */
@@ -282,6 +283,7 @@ import { createInitialSurvivors } from "./fixtures.js";
     logSupplyCalculations();
     logSurvivorRecords();
     renderAll();
+    startRegistry();
     startClock();
     setupNav();
     setupConnectionIndicator();

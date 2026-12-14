@@ -44,6 +44,7 @@
       <a href="#home" class="active">Home</a>
       <a href="#supplies">Priority Supplies</a>
       <a href="#comms">Communications</a>
+      <a href="#registry">Survivor Registry</a>
     </nav>
   </header>
 
@@ -144,6 +145,53 @@
         </div>
       </div>
     </section>
+
+    <!-- SURVIVOR REGISTRY -->
+    <section class="panel" id="registry" aria-labelledby="registry-title">
+      <div class="panel-head">
+        <h2 id="registry-title">Survivor Registry</h2>
+        <span class="badge warn">FICTIONAL DATA</span>
+      </div>
+
+      <h3>Registered Survivors</h3>
+      <ul class="survivor-list" id="survivor-list"></ul>
+
+      <div class="grid-2 mt">
+        <div class="subpanel">
+          <h3>Register Survivor</h3>
+          <form id="register-form" novalidate>
+            <label for="register-callsign">Callsign</label>
+            <input id="register-callsign" name="callsign" type="text" autocomplete="off"
+                   aria-describedby="register-callsign-hint" />
+            <p class="hint" id="register-callsign-hint">2-12 capital letters, digits or hyphens, starting with a letter. Example: HAWK-2</p>
+
+            <label for="register-sector">Sector</label>
+            <input id="register-sector" name="sector" type="text" autocomplete="off"
+                   aria-describedby="register-sector-hint" />
+            <p class="hint" id="register-sector-hint">One capital letter then 1-99. Example: C2</p>
+
+            <button type="submit">REGISTER</button>
+            <p class="form-status" id="register-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="subpanel">
+          <h3>Update Sector</h3>
+          <form id="move-form" novalidate>
+            <label for="move-survivor">Survivor</label>
+            <select id="move-survivor" data-survivor-select></select>
+
+            <label for="move-sector">New sector</label>
+            <input id="move-sector" type="text" autocomplete="off" aria-describedby="move-sector-hint" />
+            <p class="hint" id="move-sector-hint">Example: C2</p>
+
+            <button type="submit">MOVE</button>
+            <p class="form-status" id="move-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- END SURVIVOR REGISTRY -->
 
   </main>
 

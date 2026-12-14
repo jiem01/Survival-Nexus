@@ -1,15 +1,20 @@
 # Survival Nexus
 
-A fictional survivor coordination system.
+A fictional survivor coordination system. All survivor records are fictional exercise data.
 
 ## Project Progress
 
-**Current Pack:** Pack01 – Restore the Shelter
-
-**Current Activity:** Activity 01 – Restore the Terminal
+**Current Activity:** Activity 08 – Open Survivor Registration
 
 ## How to Run
 
-1. Open the project folder.
-2. Navigate to the `web` folder.
-3. Open `index.html` in your web browser.
+1. Install the tools once: `npm install`
+2. Start the local server: `npm run web`
+3. Open http://127.0.0.1:5500 in your browser.
+4. Run the tests: `npm test`
+
+Do not open `index.html` by double-clicking it. The JavaScript modules and `crypto.randomUUID()` need the local server.
+
+## Data Notice
+
+Survivor data lives only in browser memory for now. **Reloading the page resets the registry** to the three fictional records (ECHO, ROOK, WREN). Saving data in the browser will be added in Activity 11.

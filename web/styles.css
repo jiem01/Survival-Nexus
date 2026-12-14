@@ -354,3 +354,33 @@ button:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+/* ---------- Survivor registry (Activities 08-11) ---------- */
+.survivor-list { list-style: none; }
+.survivor-list li {
+  padding: 0.6rem 0.2rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.survivor-list li:last-child { border-bottom: none; }
+.survivor-list .infected strong { color: var(--critical); }
+.survivor-stock {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.hint { color: var(--muted); font-size: 0.8rem; margin-top: 0.2rem; }
+.form-status { min-height: 1.2rem; font-size: 0.9rem; margin-top: 0.5rem; }
+.form-status.status-ok { color: var(--green); }
+.form-status.status-error { color: var(--critical); }
+button:focus-visible, input:focus-visible, select:focus-visible, nav a:focus-visible {
+  outline: 3px solid var(--warn);
+  outline-offset: 2px;
+}
+select:disabled, button:disabled { opacity: 0.5; cursor: not-allowed; }
+.report { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; }
+.report div { padding: 0.6rem; border: 1px solid rgba(255, 255, 255, 0.06); background: rgba(0, 0, 0, 0.3); }
+.report dt { color: var(--muted); font-size: 0.85rem; }
+.report dd { font-family: var(--font-mono); font-size: 1.2rem; color: var(--green); }
+.storage-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+.storage-bar .form-status { margin-top: 0; }
+button.danger { background: var(--critical); color: #fff; }
