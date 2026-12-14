@@ -61,3 +61,50 @@ export function registerSurvivor(survivors, input, makeId = () => crypto.randomU
   survivors.push(survivor);
   return { ok: true, survivor };
 }
+
+// ===== Activity 09: Supply transfers =====
+export const INVENTORY_ITEMS = ["water", "food", "medication", "vaccine"];
+export const MAX_STOCK = 1000000;
+
+function reject(code, error) {
+  return { ok: false, code, error };
+}
+
+export function transferSupplies(survivors, { fromId, toId, item, quantity } = {}) {
+  // 1. INVALID_INPUT: bad item, bad quantity, or same survivor
+  if (!INVENTORY_ITEMS.includes(item)) {
+    return reject("INVALID_INPUT", "Item must be water, food, medication or vaccine.");
+  }
+  if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > MAX_STOCK) {
+    return reject("INVALID_INPUT", "Quantity must be a whole number from 1 to 1,000,000.");
+  }
+  if (fromId === toId) {
+    return reject("INVALID_INPUT", "Source and destination must be different survivors.");
+  }
+  // 2. NOT_FOUND: both survivors must exist
+  const source = findSurvivor(survivors, fromId);
+  const destination = findSurvivor(survivors, toId);
+  if (source === null) {
+    return reject("NOT_FOUND", "Source survivor not found.");
+  }
+  if (destination === null) {
+    return reject("NOT_FOUND", "Destination survivor not found.");
+  }
+  // 3. CONFLICT: infection, not enough stock, or overflow
+  if (source.infected) {
+    return reject("CONFLICT", source.callsign + " is infected and cannot send supplies.");
+  }
+  if (destination.infected) {
+    return reject("CONFLICT", destination.callsign + " is infected and cannot receive supplies.");
+  }
+  if (source.inventory[item] < quantity) {
+    return reject("CONFLICT", source.callsign + " has only " + source.inventory[item] + " " + item + ".");
+  }
+  if (destination.inventory[item] + quantity > MAX_STOCK) {
+    return reject("CONFLICT", destination.callsign + " cannot hold more than 1,000,000 " + item + ".");
+  }
+  // All checks passed: change both survivors together
+  source.inventory[item] -= quantity;
+  destination.inventory[item] += quantity;
+  return { ok: true };
+}

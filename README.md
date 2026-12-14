@@ -4,7 +4,7 @@ A fictional survivor coordination system. All survivor records are fictional exe
 
 ## Project Progress
 
-**Current Activity:** Activity 08 – Open Survivor Registration
+**Current Activity:** Activity 09 – Coordinate Supply Transfers
 
 ## How to Run
 
