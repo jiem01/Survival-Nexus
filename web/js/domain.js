@@ -108,3 +108,47 @@ export function transferSupplies(survivors, { fromId, toId, item, quantity } = {
   destination.inventory[item] += quantity;
   return { ok: true };
 }
+
+// ===== Activity 10: Outbreak detection and reports =====
+export function setInfectionStatus(survivors, id, infected) {
+  if (typeof infected !== "boolean") {
+    return { ok: false, code: "INVALID_INPUT", error: "Infection status must be true or false." };
+  }
+  const survivor = findSurvivor(survivors, id);
+  if (survivor === null) {
+    return { ok: false, code: "NOT_FOUND", error: "No survivor found with that ID." };
+  }
+  survivor.infected = infected;
+  return { ok: true };
+}
+
+// Full precision here; the page rounds to 2 decimals only when displaying.
+export function buildReports(survivors) {
+  const survivorCount = survivors.length;
+  let infectedCount = 0;
+  const totalResources = { water: 0, food: 0, medication: 0, vaccine: 0 };
+
+  for (const survivor of survivors) {
+    if (survivor.infected) infectedCount++;
+    for (const item of INVENTORY_ITEMS) {
+      totalResources[item] += survivor.inventory[item];
+    }
+  }
+
+  const nonInfectedCount = survivorCount - infectedCount;
+  const averageResources = { water: 0, food: 0, medication: 0, vaccine: 0 };
+  for (const item of INVENTORY_ITEMS) {
+    // Average over ALL registered survivors; 0 when the registry is empty (no NaN).
+    averageResources[item] = survivorCount === 0 ? 0 : totalResources[item] / survivorCount;
+  }
+
+  return {
+    survivorCount,
+    infectedCount,
+    nonInfectedCount,
+    infectedPercent: survivorCount === 0 ? 0 : (infectedCount / survivorCount) * 100,
+    nonInfectedPercent: survivorCount === 0 ? 0 : (nonInfectedCount / survivorCount) * 100,
+    totalResources,
+    averageResources,
+  };
+}

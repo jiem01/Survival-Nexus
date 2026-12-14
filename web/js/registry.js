@@ -5,6 +5,8 @@ import {
   moveSurvivor,
   findSurvivor,
   transferSupplies,
+  setInfectionStatus,
+  buildReports,
   INVENTORY_ITEMS,
 } from "./domain.js";
 
@@ -65,8 +67,38 @@ function fillSurvivorSelect(select) {
   select.disabled = survivors.length === 0;
 }
 
+function addReportRow(list, label, value) {
+  const row = document.createElement("div");
+  const term = document.createElement("dt");
+  term.textContent = label;
+  const detail = document.createElement("dd");
+  detail.textContent = value;
+  row.append(term, detail);
+  list.append(row);
+}
+
+function renderReport() {
+  const list = $("#report-list");
+  const empty = $("#report-empty");
+  list.replaceChildren();
+  const report = buildReports(survivors);
+  empty.hidden = report.survivorCount !== 0;
+
+  addReportRow(list, "Registered survivors", String(report.survivorCount));
+  addReportRow(list, "Infected", report.infectedCount + " (" + report.infectedPercent.toFixed(2) + "%)");
+  addReportRow(list, "Not infected", report.nonInfectedCount + " (" + report.nonInfectedPercent.toFixed(2) + "%)");
+  for (const item of INVENTORY_ITEMS) {
+    addReportRow(
+      list,
+      "Average " + item + " per survivor",
+      report.averageResources[item].toFixed(2) + " (total " + report.totalResources[item] + ")"
+    );
+  }
+}
+
 function refresh() {
   renderSurvivorList();
+  renderReport();
   document.querySelectorAll("select[data-survivor-select]").forEach(fillSurvivorSelect);
 }
 
@@ -139,9 +171,28 @@ function setupTransferForm() {
   });
 }
 
+function setupInfectionForm() {
+  const form = $("#infection-form");
+  const status = $("#infection-status");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const id = $("#infection-survivor").value;
+    const infected = $("#infection-value").value === "infected"; // always a real Boolean
+    const result = setInfectionStatus(survivors, id, infected);
+    if (!result.ok) {
+      showStatus(status, "Not updated (" + result.code + "): " + result.error, true);
+      return;
+    }
+    const survivor = findSurvivor(survivors, id);
+    refresh();
+    showStatus(status, survivor.callsign + " is now marked: " + statusWord(survivor) + ".", false);
+  });
+}
+
 export function startRegistry() {
   refresh();
   setupRegistrationForm();
   setupMoveForm();
   setupTransferForm();
+  setupInfectionForm();
 }

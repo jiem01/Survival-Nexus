@@ -41,4 +41,4 @@ Every rejection compares the whole state with a `structuredClone` snapshot using
 Data still resets on reload until Activity 11.
 
 ## Link
-PR: (add link after merging)
+PR: https://github.com/jiem01/Survival-Nexus/pull/11
