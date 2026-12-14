@@ -1,60 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Survival Nexus - Shelter Terminal</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="js/main.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SURVIVAL NEXUS – Survivor Coordination Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main>
-    <header id="mission">
-      <h1>Survival Nexus</h1>
-      <p>Survivor Coordination Terminal</p>
-      <nav aria-label="Main">
-        <a href="#mission">Home</a>
-        <a href="#supplies">Priority Supplies</a>
-        <a href="#communications">Communications</a>
-      </nav>
-    </header>
 
-    <section>
-      <h2>Mission Briefing</h2>
-      <p>Our mission is to protect the remaining survivors, manage essential resources, and maintain communication between shelters during the C-Virus outbreak.</p>
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-box">
+      <div class="loader-title">SURVIVAL NEXUS</div>
+      <div class="loader-text" id="loader-text">INITIALIZING TERMINAL...</div>
+      <div class="bar"><span id="loader-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- TOP STATUS STRIP -->
+  <div class="statusbar">
+    <div class="status-item">
+      <span class="dot ok" id="sys-dot"></span>
+      <span id="sys-text">SYSTEM ONLINE</span>
+    </div>
+    <div class="status-item mono">
+      OUTBREAK DAY <strong>147</strong> &nbsp;|&nbsp; <span id="clock-date">--</span> &nbsp;
+      <span id="clock-time">--:--:--</span>
+    </div>
+    <div class="status-item critical-text">
+      <span class="dot critical"></span>
+      GLOBAL STATUS: <strong>CRITICAL</strong>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <h1>SURVIVAL NEXUS</h1>
+    <p class="subtitle">Survivor Coordination Terminal</p>
+    <nav id="nav">
+      <a href="#home" class="active">Home</a>
+      <a href="#supplies">Priority Supplies</a>
+      <a href="#comms">Communications</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- MISSION BRIEFING -->
+    <section id="home" class="panel">
+      <div class="panel-head">
+        <h2>Mission Briefing</h2>
+        <span class="badge critical">PRIORITY: HIGH</span>
+      </div>
+      <p>
+        Our mission is to protect the remaining survivors, manage essential resources,
+        and maintain communication between shelters during the C-Virus outbreak.
+      </p>
+
+      <div class="grid-2 mt">
+        <div class="subpanel">
+          <h3>Active Mission</h3>
+          <p class="mono">OPERATION LAST LIGHT</p>
+          <p class="muted">Secure vaccine supply route between Shelter Alpha and the medical depot.</p>
+          <div class="bar"><span style="width:64%"></span></div>
+          <p class="muted small">Progress: 64%</p>
+        </div>
+
+        <div class="subpanel">
+          <h3>Emergency Announcements</h3>
+          <ul class="feed" id="announcements"></ul>
+        </div>
+      </div>
+
+      <div class="subpanel mt">
+        <h3>Latest Outbreak Updates</h3>
+        <ul class="feed" id="outbreak-updates"></ul>
+      </div>
     </section>
 
-    <div class="status-grid">
-      <section class="panel">
-        <h2>Shelter Status</h2>
-        <p>Shelter Alpha: Operational</p>
-        <p>Emergency Power: Backup generator active</p>
+    <!-- SHELTER + SUPPLIES -->
+    <div class="grid-2">
+      <section class="panel" id="shelter">
+        <div class="panel-head">
+          <h2>Shelter Status</h2>
+          <span class="badge ok">OPERATIONAL</span>
+        </div>
+        <p class="mono">SHELTER ALPHA &nbsp;·&nbsp; ID: SN-A01</p>
+
+        <div class="stats">
+          <div class="stat"><span>Survivors</span><strong id="sh-pop">--</strong></div>
+          <div class="stat"><span>Available Beds</span><strong id="sh-beds">--</strong></div>
+        </div>
+
+        <div id="shelter-meters"></div>
       </section>
 
       <section class="panel" id="supplies">
-        <h2>Priority Supplies</h2>
-        <ul>
-          <li>Water - Limited</li>
-          <li>Food - Available</li>
-          <li>Medication - Low</li>
-          <li>C-Virus Vaccine - Critical</li>
-        </ul>
-      </section>
-
-      <section class="panel" id="communications">
-        <h2>Communications</h2>
-        <p>Radio Network: Online</p>
-        <p class="relay-panel">
-          <strong>&#9888; Status: OFFLINE</strong><br>
-          Remote relay offline
-        </p>
+        <div class="panel-head">
+          <h2>Priority Supplies</h2>
+          <span class="badge warn" id="supply-badge">CHECKING</span>
+        </div>
+        <div id="supply-list"></div>
       </section>
     </div>
 
-    <footer>
-      <p>Survival Nexus - Fictional Training Data Only.</p>
-      <p>No real survivor information is stored in this system.</p>
-    </footer>
+    <!-- COMMUNICATIONS -->
+    <section class="panel" id="comms">
+      <div class="panel-head">
+        <h2>Communications</h2>
+        <span class="badge ok">RADIO NETWORK: ONLINE</span>
+      </div>
+
+      <div class="alert-offline">
+        <strong>⚠ Status: OFFLINE</strong><br />
+        Remote relay offline. Shelter-to-shelter links limited to local channels.
+      </div>
+
+      <div class="grid-2 mt">
+        <div class="subpanel">
+          <h3>Radio Transmission</h3>
+          <form id="radio-form" novalidate>
+            <label for="radio-channel">Channel</label>
+            <select id="radio-channel">
+              <option>SHELTER-ALPHA</option>
+              <option>SHELTER-BRAVO</option>
+              <option>EMERGENCY</option>
+            </select>
+
+            <label for="radio-msg">Message</label>
+            <input id="radio-msg" type="text" maxlength="120" placeholder="Type transmission..." autocomplete="off" />
+            <p class="form-error" id="radio-error"></p>
+
+            <button type="submit">TRANSMIT</button>
+          </form>
+        </div>
+
+        <div class="subpanel">
+          <h3>Message History</h3>
+          <ul class="messages" id="messages"></ul>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <footer class="footer mono">SURVIVAL NEXUS // SIMULATED DATA FOR FICTIONAL SCENARIO</footer>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
