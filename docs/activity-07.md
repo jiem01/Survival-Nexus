@@ -29,4 +29,4 @@ After `secondReference.online = false`, `radio.online` is also `false`. Both var
 `npm run web`, then open http://127.0.0.1:5500 and check the Console: it prints ECHO/ROOK/WREN with their sectors and water, then `ROOK food: 4`. No errors.
 
 ## Link
-PR: (add link after merging)
+PR: https://github.com/jiem01/Survival-Nexus/pull/9
