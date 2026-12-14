@@ -42,4 +42,4 @@
 Data still resets on reload until Activity 11. The empty report message is visible in the page once saved empty data exists (Activity 11).
 
 ## Link
-PR: (add link after merging)
+PR: https://github.com/jiem01/Survival-Nexus/pull/12
