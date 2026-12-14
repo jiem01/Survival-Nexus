@@ -1,4 +1,5 @@
-import { daysOfSupplies } from "./domain.js";
+import { daysOfSupplies, findSurvivor } from "./domain.js";
+import { createInitialSurvivors } from "./fixtures.js";
 /* =========================================================
    SURVIVAL NEXUS – MAIN SCRIPT (Step 2: homepage)
    ========================================================= */
@@ -263,10 +264,23 @@ import { daysOfSupplies } from "./domain.js";
       console.log("Leftover:", leftover);
     });
   }
+  /* ---------------- SURVIVOR RECORDS (Activity 07) ---------------- */
+  const survivors = createInitialSurvivors();
+
+  function logSurvivorRecords() {
+    console.log("=== SURVIVOR RECORDS ===");
+    for (const survivor of survivors) {
+      console.log(survivor.callsign, "| sector", survivor.sector, "| water", survivor.inventory.water);
+    }
+    const rook = findSurvivor(survivors, "rook");
+    console.log("ROOK food:", rook ? rook.inventory.food : "not found");
+  }
+
   /* ---------------- START ---------------- */
   document.addEventListener("DOMContentLoaded", () => {
     runLoader();
     logSupplyCalculations();
+    logSurvivorRecords();
     renderAll();
     startClock();
     setupNav();
