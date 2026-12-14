@@ -223,6 +223,33 @@
           <p class="form-status" id="transfer-status" role="status" aria-live="polite"></p>
         </form>
       </div>
+
+      <div class="subpanel mt">
+        <h3>Infection Status</h3>
+        <form id="infection-form" novalidate>
+          <div class="grid-2">
+            <div>
+              <label for="infection-survivor">Survivor</label>
+              <select id="infection-survivor" data-survivor-select></select>
+            </div>
+            <div>
+              <label for="infection-value">Status</label>
+              <select id="infection-value">
+                <option value="not-infected">Not infected</option>
+                <option value="infected">Infected</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit">UPDATE STATUS</button>
+          <p class="form-status" id="infection-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="subpanel mt">
+        <h3 id="report-title">Outbreak Report</h3>
+        <p id="report-empty" hidden>No survivors registered.</p>
+        <dl class="report" id="report-list" aria-labelledby="report-title"></dl>
+      </div>
     </section>
     <!-- END SURVIVOR REGISTRY -->
 

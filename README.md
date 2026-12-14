@@ -4,7 +4,7 @@ A fictional survivor coordination system. All survivor records are fictional exe
 
 ## Project Progress
 
-**Current Activity:** Activity 09 – Coordinate Supply Transfers
+**Current Activity:** Activity 10 – Detect the Outbreak
 
 ## How to Run
 
