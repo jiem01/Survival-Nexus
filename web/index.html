@@ -153,6 +153,13 @@
         <span class="badge warn">FICTIONAL DATA</span>
       </div>
 
+      <div class="storage-bar">
+        <button type="button" class="danger" id="reset-data">Reset fictional exercise data</button>
+        <p class="form-status" id="storage-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="hint">Saved in this browser only, under the key <code id="storage-key"></code>.</p>
+
+      <div id="registry-content">
       <h3>Registered Survivors</h3>
       <ul class="survivor-list" id="survivor-list"></ul>
 
@@ -249,6 +256,7 @@
         <h3 id="report-title">Outbreak Report</h3>
         <p id="report-empty" hidden>No survivors registered.</p>
         <dl class="report" id="report-list" aria-labelledby="report-title"></dl>
+      </div>
       </div>
     </section>
     <!-- END SURVIVOR REGISTRY -->

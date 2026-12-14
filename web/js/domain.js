@@ -152,3 +152,63 @@ export function buildReports(survivors) {
     averageResources,
   };
 }
+
+// ===== Activity 11: Validate restored records =====
+const RECORD_KEYS = ["callsign", "id", "infected", "inventory", "sector"];
+
+function isPlainObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function hasExactKeys(object, expectedSortedKeys) {
+  const keys = Object.keys(object).sort();
+  return keys.length === expectedSortedKeys.length && keys.every((key, i) => key === expectedSortedKeys[i]);
+}
+
+// Pure check: no storage and no JSON parsing in here.
+export function validateSurvivors(value) {
+  if (!Array.isArray(value)) {
+    return { ok: false, error: "Survivors must be an array." };
+  }
+  const itemKeys = [...INVENTORY_ITEMS].sort();
+  const seenIds = new Set();
+  const seenCallsigns = new Set();
+
+  for (let i = 0; i < value.length; i++) {
+    const record = value[i];
+    const where = "Record " + i + ": ";
+    if (!isPlainObject(record) || !hasExactKeys(record, RECORD_KEYS)) {
+      return { ok: false, error: where + "must have exactly id, callsign, sector, infected and inventory." };
+    }
+    if (typeof record.id !== "string" || record.id === "") {
+      return { ok: false, error: where + "id must be a non-empty string." };
+    }
+    if (seenIds.has(record.id)) {
+      return { ok: false, error: where + "duplicate id " + record.id + "." };
+    }
+    if (!isValidCallsign(record.callsign)) {
+      return { ok: false, error: where + "invalid callsign." };
+    }
+    if (seenCallsigns.has(record.callsign)) {
+      return { ok: false, error: where + "duplicate callsign " + record.callsign + "." };
+    }
+    if (!isValidSector(record.sector)) {
+      return { ok: false, error: where + "invalid sector." };
+    }
+    if (typeof record.infected !== "boolean") {
+      return { ok: false, error: where + "infected must be true or false." };
+    }
+    if (!isPlainObject(record.inventory) || !hasExactKeys(record.inventory, itemKeys)) {
+      return { ok: false, error: where + "inventory must have exactly water, food, medication and vaccine." };
+    }
+    for (const item of INVENTORY_ITEMS) {
+      const amount = record.inventory[item];
+      if (!Number.isSafeInteger(amount) || amount < 0 || amount > MAX_STOCK) {
+        return { ok: false, error: where + item + " must be a whole number from 0 to 1,000,000." };
+      }
+    }
+    seenIds.add(record.id);
+    seenCallsigns.add(record.callsign);
+  }
+  return { ok: true };
+}
