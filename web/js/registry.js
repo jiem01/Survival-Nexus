@@ -9,8 +9,11 @@ import {
   buildReports,
   INVENTORY_ITEMS,
 } from "./domain.js";
+import { loadSurvivors, saveSurvivors, STORAGE_KEY } from "./storage.js";
 
-let survivors = createInitialSurvivors();
+let survivors = [];
+let storage = null;
+let blocked = false; // true while saved data is damaged or unreadable
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -102,6 +105,82 @@ function refresh() {
   document.querySelectorAll("select[data-survivor-select]").forEach(fillSurvivorSelect);
 }
 
+/* ---------- Saving (Activity 11) ---------- */
+function showStorage(message, isError) {
+  showStatus($("#storage-status"), message, isError);
+}
+
+function persist() {
+  const result = saveSurvivors(storage, survivors);
+  if (result.ok) {
+    showStorage("All changes saved in this browser.", false);
+  } else {
+    showStorage("Unsaved changes: " + result.error + " Your latest changes exist only on this page.", true);
+  }
+}
+
+// Called only after a successful user action.
+function commitChange() {
+  refresh();
+  persist();
+}
+
+function setBlocked(isBlocked) {
+  blocked = isBlocked;
+  $("#registry-content").hidden = isBlocked;
+}
+
+function loadFromStorage() {
+  const result = loadSurvivors(storage, createInitialSurvivors);
+  if (result.status === "ok") {
+    survivors = result.survivors;
+    setBlocked(false);
+    refresh();
+    showStorage("Loaded " + survivors.length + " saved survivor record(s).", false);
+  } else if (result.status === "missing") {
+    survivors = result.survivors;
+    setBlocked(false);
+    refresh();
+    persist(); // explicit first-time initialization
+  } else {
+    // Damaged or unreadable: do NOT reseed and do NOT overwrite.
+    survivors = [];
+    setBlocked(true);
+    showStorage(
+      "Saved data could not be used. " + result.error +
+      " It has not been changed. Use \"Reset fictional exercise data\" to replace it.",
+      true
+    );
+  }
+}
+
+function setupResetButton() {
+  $("#reset-data").addEventListener("click", () => {
+    const confirmed = window.confirm(
+      "Reset fictional exercise data?\n\nThis replaces ALL saved survivors with the original ECHO, ROOK and WREN records."
+    );
+    if (!confirmed) {
+      showStorage("Reset cancelled. Nothing was changed.", blocked);
+      return;
+    }
+    survivors = createInitialSurvivors();
+    setBlocked(false);
+    refresh();
+    persist();
+    document.querySelectorAll(".form-status").forEach((element) => {
+      if (element.id !== "storage-status") element.textContent = "";
+    });
+  });
+}
+
+function getBrowserStorage() {
+  try {
+    return window.localStorage;
+  } catch (error) {
+    return null; // loadSurvivors/saveSurvivors will report the failure
+  }
+}
+
 function setupRegistrationForm() {
   const form = $("#register-form");
   const status = $("#register-status");
@@ -116,7 +195,7 @@ function setupRegistrationForm() {
       return;
     }
     form.reset();
-    refresh();
+    commitChange();
     showStatus(status, "Registered " + result.survivor.callsign + " in sector " + result.survivor.sector + ".", false);
     $("#register-callsign").focus();
   });
@@ -136,7 +215,7 @@ function setupMoveForm() {
     }
     const survivor = findSurvivor(survivors, id);
     $("#move-sector").value = "";
-    refresh();
+    commitChange();
     showStatus(status, survivor.callsign + " moved to sector " + survivor.sector + ".", false);
   });
 }
@@ -166,7 +245,7 @@ function setupTransferForm() {
     }
     const from = findSurvivor(survivors, request.fromId);
     const to = findSurvivor(survivors, request.toId);
-    refresh();
+    commitChange();
     showStatus(status, "Transferred " + request.quantity + " " + request.item + " from " + from.callsign + " to " + to.callsign + ".", false);
   });
 }
@@ -184,13 +263,16 @@ function setupInfectionForm() {
       return;
     }
     const survivor = findSurvivor(survivors, id);
-    refresh();
+    commitChange();
     showStatus(status, survivor.callsign + " is now marked: " + statusWord(survivor) + ".", false);
   });
 }
 
 export function startRegistry() {
-  refresh();
+  storage = getBrowserStorage();
+  $("#storage-key").textContent = STORAGE_KEY;
+  loadFromStorage();
+  setupResetButton();
   setupRegistrationForm();
   setupMoveForm();
   setupTransferForm();
