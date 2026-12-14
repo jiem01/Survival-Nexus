@@ -42,4 +42,4 @@
 - The empty-registry case is tested in the domain tests; the page cannot reach an empty list until saved data exists (Activity 11).
 
 ## Link
-PR: (add link after merging)
+PR:https://github.com/jiem01/Survival-Nexus/pull/10
